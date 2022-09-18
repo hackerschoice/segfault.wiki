@@ -13,7 +13,7 @@ Create 3 EBS volumes
 
 # 2. Create an AWS instance
 
-1. Create a t3a.medium instance (Ubuntu, amd64).
+1. Launch a t3a.medium instance (Ubuntu, amd64).
 1. Attach the 3 volumes (in order sf-docker, sf-data, sf-config).
 1. Assign an Elastic IP to the instance.
 
