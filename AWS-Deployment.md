@@ -1,6 +1,8 @@
 These instructions are for administrators who like to provision a Segfault.net Server Centre (SSC) onto a newly created AWS instance. The step by step instructions turn a fresh (vanilla) AWS Instance into a Segfault.net Server Centre.  
 
-This is how we deploy a SSC onto AWS. 
+This is how we deploy a SSC onto AWS.
+
+Note: We use Route53 so that the user always connects to the nearest SSC. E.g. `segfault.net` will resolve to `us.segfault.net` or `de.segfault.net` depending on your physical location. You likely wont need this.
 
 # 1. Create EBS volumes
 
