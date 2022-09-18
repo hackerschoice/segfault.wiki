@@ -95,7 +95,7 @@ Stopping:
 cd /home/ubuntu/segfault
 docker-compose down
 ```
-> The SSC wont start automatically if the AWS instance reboots. This is prevent the SF_SEED of needing to be stored with AWS. Instead a log in to the AWS Instance is needed to start the SSC manually:
+> The SSC wont start automatically when the AWS instance reboots. This is to not needing to store the SF_SEED value with AWS. Instead a log in to the AWS Instance is needed to start the SSC manually:
 
 Starting:
 ```shell
