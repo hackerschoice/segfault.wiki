@@ -98,9 +98,5 @@ SF_SEED=RandomlyCreatedMasterSeed1234567 docker-compose up
 ```
 
 
-***
-Join us on [Telegram](https://t.me/thcorg) if you have any questions or comments.
-
-
 
  
