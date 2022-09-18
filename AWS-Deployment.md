@@ -7,9 +7,9 @@ Note: We use Route53 so that the user always connects to the nearest SSC. E.g. _
 # 1. Create EBS volumes
 
 Create 3 EBS volumes
-1. 16GB, gp2, encrypted, sf-docker
-1. 1TB, sc1, encrypted, sf-data
-1. 1GB, gp2, encrypted, sf-config
+1. 16GB, gp2, encrypted, name=sf-docker
+1. 1TB, sc1, encrypted, name=sf-data
+1. 1GB, gp2, encrypted, name=sf-config
 
 # 2. Create an AWS instance
 
