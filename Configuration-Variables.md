@@ -1,8 +1,6 @@
-The following list of variables can be set before `docker-compose up` or added to the `.env` file.
-
 # Variables for `docker-compose`
 
-Any of these variables can be added to the `.env`:
+Any of these variables can be added to the `.env` file. Take a look at `provision/env.example` for an up to date list:
 ```
 SF_BASEDIR=          A location to store configuration data. [default=~ubuntu/segfault]
 SF_SEED=             The master seed. [default=$(head -c 1024 /dev/urandom | tr -dc '[:alpha:]' | head -c 32)]
@@ -26,6 +24,7 @@ Example:
 ```shell
 SF_BASEDIR=/sf \
 SF_SEED=foobar \
+SF_USER_ROOT_FS_LIMIT=128MB \
 provision/init-linux.sh
 ```
 
