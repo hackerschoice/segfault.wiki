@@ -88,7 +88,7 @@ The script will finish with an output similar to this one:
 1. Write down the SF_SEED
 1. Log in to your SSC (`ssh root@mydomain.segfault.net`) with password "_segfault_" (without parentheses).
 
-# 5 Stopping and Starting the SSC
+# 5. Stopping and Starting the SSC
 
 Stopping:
 ```shell
