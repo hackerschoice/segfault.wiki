@@ -57,10 +57,10 @@ The following command will:
 1. Configure the SSC (generate tor secrets, ssh-keys, ...)
 
 * Replace _ZZZ_ with your NordVPN Private Key or remove the line if NordVPN is not used.
-* Change SF_FQDN= to whatever domain you are using.
-* Change SF_PACKAGES="MINI_BASE NET HACK" for a smaller deployment (1 GB instead of 8 GB).
+* Set SF_FQDN= to whatever domain name you are using.
+* Set SF_PACKAGES="MINI_BASE NET HACK" for a smaller deployment (1 GB instead of 8 GB).
 * We limited outbound traffic to 10Mbit. Remove the SF_MAXOUT= line otherwise.
-* We Limit the user's root fs to 128MB. Remove the SF_USER_ROOT_FS_LIMIT= line otherwise.
+* We Limit the user's root filesystem to 128MB. Remove the SF_USER_ROOT_FS_LIMIT= line otherwise.
 
 Please refer to [the list of all variables](../Configuration-Variables) for more information.
  
