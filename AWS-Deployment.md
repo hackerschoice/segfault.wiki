@@ -19,6 +19,8 @@ Create 3 EBS volumes
 
 # 3. Setup the instance
 
+Log in to the instance.
+
 Download the SSC source:
 ```shell
 mkdir /home/ubuntu/src
