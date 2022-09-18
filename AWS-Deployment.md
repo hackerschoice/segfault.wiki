@@ -59,6 +59,8 @@ The following command will:
 * Change SF_PACKAGES="MINI_BASE NET HACK" for a smaller deployment (1 GB instead of 8 GB).
 * We limited outbound traffic to 10Mbit. Remove the SF_MAXOUT= line otherwise.
 * We Limit the user's root fs to 128MB. Remove the SF_USER_ROOT_FS_LIMIT= line otherwise.
+
+Please refer to [the list of all variables](../Configuration-Variables) for more information.
  
 ```shell
 SF_PACKAGES=ALL \
