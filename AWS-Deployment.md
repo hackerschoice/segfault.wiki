@@ -72,6 +72,8 @@ SF_MAXOUT=10Mbit \
 SF_USER_ROOT_FS_LIMIT=128MB \
 SF_FQDN=mydomain.segfault.net \
 SF_NORDVPN_PRIVATE_KEY=ZZZ \
+SF_CRYPTOSTORM_CONFIG=XXX \
+SF_MULLVAD_CONFIG=YYY \
 provision/init-linux.sh
 ```
 
