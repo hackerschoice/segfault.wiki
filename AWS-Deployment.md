@@ -39,14 +39,12 @@ aws_fs_add /dev/nvme3n1 /sf/config
 
 # 4. Setup SSC
 
-## 4.1 NordVPN
+## 4.1 NordVPN / CryptoStorm / Mullvad
 
-This part is optional and only needed if you like to route all outgoing traffic via NordVPN. The default is to route through TOR if NordVPN is not configured (TCP only).
+This part is optional and only needed if you like to route all outgoing traffic via a VPN provider. Otherwise everything will be routed trough TOR (tcp only).
 
-Execute the following on your workstation (not the AWS instance) to retrieve the NordVPN Private Key. Replace _XXX_ and _YYY_ with your NordVPN Username and Password:
-```shell
-docker run --rm --cap-add=NET_ADMIN -e USER=XXX -e PASS=YYY bubuntux/nordvpn:get_private_key
-```
+Check out our [WireGuard Docker Image](https://hub.docker.com/r/hackerschoice/cryptostorm) of how to obtain the configuration strings for the VPN.
+
 
 ## 4.2 Build the SSC
 
