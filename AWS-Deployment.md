@@ -100,7 +100,7 @@ docker-compose down
 Starting:
 ```shell
 cd /home/ubuntu/segfault
-SF_SEED=RandomlyCreatedMasterSeed1234567 docker-compose up
+SF_SEED=RandomlyCreatedMasterSeed1234567 sfbin/sf up
 ```
 
 
