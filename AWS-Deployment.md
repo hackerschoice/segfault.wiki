@@ -8,7 +8,7 @@ Note: We use Route53 so that the user always connects to the nearest SSC. E.g. _
 
 Create 3 EBS volumes
 1. 16GB, gp2, encrypted, name=sf-docker
-1. 1TB, sc1, encrypted, name=sf-data
+1. 1TB, gp2, encrypted, name=sf-data
 1. 1GB, gp2, encrypted, name=sf-config
 
 # 2. Create an AWS instance
@@ -93,9 +93,9 @@ The script will finish with an output similar to this one:
 Stopping:
 ```shell
 cd /home/ubuntu/segfault
-docker-compose down
+sfbin/sf down
 ```
-> The SSC wont start automatically when the AWS instance reboots. This is to not needing to store the SF_SEED value with AWS. Instead a log in to the AWS Instance is needed to start the SSC manually:
+> The SSC wont start automatically when the AWS instance reboots so that the secret SF_SEED is not stored with AWS. Log in to the AWS Instance instead and start the SSC manually:
 
 Starting:
 ```shell
