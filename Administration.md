@@ -7,5 +7,5 @@ source "${SF_BASEDIR:-/sf}/sfbin/funcs_admin.sh"
 
 Quick Traffic Rate check:
 ```
-iftop -BnN -f "not host ${SSH_CONNECTION%% *}"
+iftop -BnN -f "not host ${SSH_CONNECTION%% *}" # then press 's' and 't'
 ```
