@@ -5,3 +5,7 @@ Load Admin Tools:
 source "${SF_BASEDIR:-/sf}/sfbin/funcs_admin.sh"
 ```
 
+Quick Traffic Rate check:
+```
+iftop -BnN -f "not host ${SSH_CONNECTION%% *}"
+```
