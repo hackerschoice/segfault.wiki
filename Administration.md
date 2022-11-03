@@ -9,3 +9,8 @@ Quick Traffic Rate check:
 ```
 iftop -BnN -f "not host ${SSH_CONNECTION%% *}" # then press 's' and 't'
 ```
+
+Check CGROUP stats:
+```
+systemd-cgtop
+```
