@@ -5,6 +5,15 @@ Load Admin Tools:
 source "${SF_BASEDIR:-/sf}/sfbin/funcs_admin.sh"
 ```
 
+Reset a messed up docker/overlay2:
+```
+systemctl stop docker
+docker rm -vf $(docker ps -aq)
+docker rmi -f $(docker images -aq)
+docker volume prune -f
+systemctl start docker
+```
+
 Quick Traffic Rate check:
 ```
 iftop -BnN -f "not host ${SSH_CONNECTION%% *}" # then press 's' and 't'
