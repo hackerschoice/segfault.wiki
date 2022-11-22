@@ -36,6 +36,11 @@ systemctl status docker-"$(docker inspect --format='{{.Id}}' "$LID")".scope
 
 Display cgroup for a pid
 ```
+cat /proc/PID/cgroup
+```
+
+List all cgroups on the system
+```
 ps xawf -eo pid,user,cgroup,args
 ```
 
