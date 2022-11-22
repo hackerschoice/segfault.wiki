@@ -18,8 +18,24 @@ Quick Traffic Rate check:
 ```
 iftop -BnN -f "not host ${SSH_CONNECTION%% *}" # then press 's' and 't'
 ```
-
+---
 Check CGROUP stats:
 ```
 systemd-cgtop
 ```
+
+List all guest processes:
+```
+systemctl status sf_guest.slice
+```
+
+List processes for $LID
+```
+systemctl status docker-"$(docker inspect --format='{{.Id}}' "$LID")".scope
+```
+
+Display cgroup for a pid
+```
+ps xawf -eo pid,user,cgroup,args
+```
+
