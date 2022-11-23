@@ -19,6 +19,13 @@ Quick Traffic Rate check:
 iftop -BnN -f "not host ${SSH_CONNECTION%% *}" # then press 's' and 't'
 ```
 ---
+Update & restart just 1 container
+```
+docker-compose build tor
+docker-compose up -d --no-deps tor
+```
+
+---
 Check CGROUP stats:
 ```
 systemd-cgtop
