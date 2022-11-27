@@ -52,3 +52,6 @@ List all cgroups on the system
 ps xawf -eo pid,user,cgroup,args
 ```
 
+---
+Common startup problems:
+
