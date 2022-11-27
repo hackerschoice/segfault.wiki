@@ -13,6 +13,7 @@ docker rmi -f $(docker images -aq)
 docker volume prune -f
 systemctl start docker
 ```
+(to free enough space `docker rmi -f sf-guest` is normally sufficient)
 
 Quick Traffic Rate check:
 ```
