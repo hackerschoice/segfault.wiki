@@ -15,6 +15,11 @@ systemctl start docker
 ```
 (to free enough space `docker rmi -f sf-guest` is normally sufficient)
 
+Enlarge XFS (AWS):
+```
+xfs_growfs -d /sf
+```
+
 Quick Traffic Rate check:
 ```
 iftop -BnN -f "not host ${SSH_CONNECTION%% *}" # then press 's' and 't'
