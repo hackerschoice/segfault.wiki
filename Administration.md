@@ -58,5 +58,15 @@ ps xawf -eo pid,user,cgroup,args
 ```
 
 ---
+
+Firewall an IP
+```
+iptables -I FORWARD -p tcp --dport 22 -s 46.106.190.5 -j DROP
+```
+
+```
+tcpdump -n -i ens5 'tcp[tcpflags] & tcp-syn != 0 and tcp[tcpflags] & tcp-ack == 0' and port 22
+```
+---
 Common startup problems:
 
