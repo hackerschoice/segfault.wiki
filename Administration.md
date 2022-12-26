@@ -24,6 +24,15 @@ Quick Traffic Rate check:
 ```
 iftop -BnN -f "not host ${SSH_CONNECTION%% *}" # then press 's' and 't'
 ```
+
+Show largest consumer
+```
+# Memory:
+docker stats --no-stream --format "table {{.Name}}\t{{.Container}}\t{{.CPUPerc}}\t{{.MemUsage}}" | sort -k 4 -h
+# BlockIO OUT:
+docker stats --no-stream --format "table {{.Name}}\t{{.Container}}\t{{.CPUPerc}}\t{{.MemUsage}}\t{{.BlockIO}}" | sort -k 9 -h
+```
+
 ---
 Update & restart just 1 container
 ```
