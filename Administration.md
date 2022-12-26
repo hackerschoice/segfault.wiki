@@ -29,6 +29,8 @@ Show largest consumer
 ```
 # Memory:
 docker stats --no-stream --format "table {{.Name}}\t{{.Container}}\t{{.CPUPerc}}\t{{.MemUsage}}" | sort -k 4 -h
+```
+```
 # BlockIO OUT:
 docker stats --no-stream --format "table {{.Name}}\t{{.Container}}\t{{.CPUPerc}}\t{{.MemUsage}}\t{{.BlockIO}}" | sort -k 9 -h
 ```
