@@ -27,12 +27,16 @@ iftop -BnN -f "not host ${SSH_CONNECTION%% *}" # then press 's' and 't'
 
 Show largest consumer
 ```
+# CPU
+docker stats --no-stream --format "table {{.Name}}\t{{.Container}}\t{{.CPUPerc}}\t{{.MemPerc}}\t{{.BlockIO}}" | grep -E '(^lg-|^NAME)' | sort -k 3 -h
+```
+```
 # Memory:
-docker stats --no-stream --format "table {{.Name}}\t{{.Container}}\t{{.CPUPerc}}\t{{.MemUsage}}" | sort -k 4 -h
+docker stats --no-stream --format "table {{.Name}}\t{{.Container}}\t{{.CPUPerc}}\t{{.MemPerc}}\t{{.BlockIO}}" | grep -E '(^lg-|^NAME)' | sort -k 4 -h
 ```
 ```
 # BlockIO OUT:
-docker stats --no-stream --format "table {{.Name}}\t{{.Container}}\t{{.CPUPerc}}\t{{.MemUsage}}\t{{.BlockIO}}" | sort -k 9 -h
+docker stats --no-stream --format "table {{.Name}}\t{{.Container}}\t{{.CPUPerc}}\t{{.MemPerc}}\t{{.BlockIO}}" | grep -E '(^lg-|^NAME)' | sort -k 7 -h
 ```
 
 ---
