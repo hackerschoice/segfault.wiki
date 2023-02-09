@@ -2,8 +2,6 @@ These instructions are for administrators who like to provision a Segfault.net S
 
 This is how we deploy a SSC onto AWS.
 
-Note: We use Route53 so that the user always connects to the nearest SSC. E.g. _segfault.net_ resolves to _us.segfault.net_ or _de.segfault.net_ depending on your physical location. You likely wont need this.
-
 # 1. Create EBS volumes
 
 Create 2 EBS volumes
