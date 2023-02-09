@@ -41,9 +41,9 @@ The script will finish with an output similar to this one:
 
 1. Optional: Check out our [WireGuard Docker Image](https://hub.docker.com/r/hackerschoice/cryptostorm) and how to obtain the configuration strings for the VPN.
 1. Optional: Edit `.env` and add the VPN keys.
+1. Optional: Copy existing ssh keys to `/sf/config/etc/ssh/`.
 1. Edit `/sf/config/etc/sf.conf` and adjust the configuration.
 1. Write down the SF_SEED. Do not store it on the server.
-1. Optional: Copy existing ssh keys to `/sf/config/etc/ssh/`.
 1. Log in to your SSC (`ssh root@mydomain.segfault.net`) with password "_segfault_" (without parentheses).
 
 ## Stopping and Starting the SSC
