@@ -64,8 +64,6 @@ Please refer to [the list of all variables](../Configuration-Variables) for more
 SF_PACKAGES=ALL \
 SF_BASEDIR=/sf \
 SF_SEED="$(head -c 1024 /dev/urandom | tr -dc '[:alpha:]' | head -c 32)" \
-SF_MAXOUT=10Mbit \
-SF_USER_ROOT_FS_LIMIT=128MB \
 SF_FQDN=mydomain.segfault.net \
 SF_NORDVPN_PRIVATE_KEY=ZZZ \
 SF_CRYPTOSTORM_CONFIG=XXX \
