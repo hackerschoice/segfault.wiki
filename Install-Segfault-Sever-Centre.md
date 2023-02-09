@@ -59,3 +59,19 @@ Starting:
 cd /sec/src/segfault-abc
 SF_SEED=RandomlyCreatedMasterSeed1234567 sfbin/sf up
 ```
+
+## Rebooting the HOST
+
+No configuration contains any sensitive user information. Nevertheless it is advisable to use encryption for /sf/config.
+
+We do not store any key material on the server. Thus any reboot of the host requires the admin to mount the encrypted drives and supply the SF_SEED.
+
+```shell
+cryptsetup luksOpen /dev/sda sdaluks
+mount -o nofail,noatime /dev/mapper/sdaluks1 /sf/config
+mount -o nofail,noatime /dev/mapper/sdaluks2 /sec
+```
+
+
+
+ 
