@@ -1,10 +1,11 @@
 These instructions are for administrators who like to provision a Segfault.net Server Centre (SSC) onto dedicated bare metal server.
 
+This is how we deploy a SSC to a bare metal server.
+
 The setup assumes:  
 * 1x 256 GB `/dev/sda` (unused). Used for /sf/config and /sec  
 * 1x 2 TB `/dev/nvme0n1` (boot & root filesystem). Remaining used for swap.  
 * 1x 2 TB `/dev/vnme1n1` (unused). Used for segfault  
-
 
 Boot into Rescue Mode
 ```shell
