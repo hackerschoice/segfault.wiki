@@ -99,27 +99,7 @@ mount -o nofail,noatime /dev/mapper/sdaluks2 /sec
 ```
 
 
-Copy segfault source to /sec/src/ and install as normal:
-```
-cd /sec/src/segfault-abc/
-SF_PACKAGES=ALL \
-SF_BASEDIR=/sf \
-SF_SEED="$(head -c 1024 /dev/urandom | tr -dc '[:alpha:]' | head -c 32)" \
-SF_FQDN=mydomain.segfault.net \
-SF_NORDVPN_PRIVATE_KEY=ZZZ \
-SF_CRYPTOSTORM_CONFIG=XXX \
-SF_MULLVAD_CONFIG=YYY \
-provision/init-linux.sh
-```
-
-Edit `/sf/config/etc/sf.conf` and adjust the configuration.
-
-Start SSC:
-```shell
-cd /sec/src/segfault-abc/
-SF_SEED=<SECRET HERE> sfbin/sf up
-```
-
+Continue at [Installing the SSC](https://github.com/hackerschoice/segfault/wiki/Install-Segfault-Sever-Centre).
 
 
 
