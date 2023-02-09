@@ -99,7 +99,7 @@ mount -o nofail,noatime /dev/mapper/sdaluks2 /sec
 ```
 
 
-Continue at [Installing the SSC](https://github.com/hackerschoice/segfault/wiki/Install-Segfault-Sever-Centre).
+Continue reading [Installing the SSC](https://github.com/hackerschoice/segfault/wiki/Install-Segfault-Sever-Centre).
 
 
 
