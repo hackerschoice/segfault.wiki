@@ -68,6 +68,8 @@ We do not store any key material on the server. Thus any reboot of the host requ
 
 ```shell
 cryptsetup luksOpen /dev/sda sdaluks
+```
+```
 mount -o nofail,noatime /dev/mapper/sdaluks1 /sf/config
 mount -o nofail,noatime /dev/mapper/sdaluks2 /sec
 ```
