@@ -39,6 +39,8 @@ The script will finish with an output similar to this one:
 --> SSH (gsocket)       : gsocket -s RandomSecret ssh root@mydomain.segfault.gsocket
 ```
 
+1. Optional: Check out our [WireGuard Docker Image](https://hub.docker.com/r/hackerschoice/cryptostorm) and how to obtain the configuration strings for the VPN.
+1. Optional: Edit `.env` and add the VPN keys.
 1. Edit `/sf/config/etc/sf.conf` and adjust the configuration.
 1. Write down the SF_SEED. Do not store it on the server.
 1. Optional: Copy existing ssh keys to `/sf/config/etc/ssh/`.
