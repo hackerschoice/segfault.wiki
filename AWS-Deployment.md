@@ -35,69 +35,8 @@ aws_fs_add /dev/nvme1n1 /sf
 aws_fs_add /dev/nvme2n1 /sf/config
 ```
 
-# 4. Setup SSC
+Continue reading [Installing the SSC](https://github.com/hackerschoice/segfault/wiki/Install-Segfault-Sever-Centre).
 
-## 4.1 NordVPN / CryptoStorm / Mullvad
-
-This part is optional and only needed if you like to route all outgoing traffic via a VPN provider. Otherwise everything will be routed trough TOR (tcp only).
-
-Check out our [WireGuard Docker Image](https://hub.docker.com/r/hackerschoice/cryptostorm) of how to obtain the configuration strings for the VPN.
-
-
-## 4.2 Build the SSC
-
-The following command will:
-1. Install all software (docker, curl, git, ..) onto the AWS
-1. Move the SSHD to port 64222 and assign Port 22 to the SSC.
-1. Create a random MASTER SEED.
-1. Configure the SSC (generate tor secrets, ssh-keys, ...)
-
-* Replace _ZZZ_ with your NordVPN Private Key or remove the line if NordVPN is not used.
-* Set SF_FQDN= to whatever domain name you are using.
-* Set SF_PACKAGES="MINI_BASE NET HACK" for a smaller deployment (1 GB instead of 8 GB).
-* We limited outbound traffic to 10Mbit. Remove the SF_MAXOUT= line otherwise.
-* We Limit the user's root filesystem to 128MB. Remove the SF_USER_ROOT_FS_LIMIT= line otherwise.
-
-Please refer to [the list of all variables](../Configuration-Variables) for more information.
- 
-```shell
-SF_PACKAGES=ALL \
-SF_BASEDIR=/sf \
-SF_SEED="$(head -c 1024 /dev/urandom | tr -dc '[:alpha:]' | head -c 32)" \
-SF_FQDN=mydomain.segfault.net \
-SF_NORDVPN_PRIVATE_KEY=ZZZ \
-SF_CRYPTOSTORM_CONFIG=XXX \
-SF_MULLVAD_CONFIG=YYY \
-provision/init-linux.sh
-```
-
-The script will finish with an output similar to this one:
-```console
---> System's SSHD was in the way and got moved to 64222
---> Basedir             : /sf
---> SF_SEED             : RandomlyCreatedMasterSeed1234567
---> Password            : segfault
---> SSH                 : ssh root@mydomain.segfault.net
---> SSH (gsocket)       : gsocket -s RandomSecret ssh root@mydomain.segfault.gsocket
-```
-
-1. Write down the SF_SEED
-1. Log in to your SSC (`ssh root@mydomain.segfault.net`) with password "_segfault_" (without parentheses).
-
-# 5. Stopping and Starting the SSC
-
-Stopping:
-```shell
-cd /home/ubuntu/segfault
-sfbin/sf down
-```
-> The SSC wont start automatically when the AWS instance reboots so that the secret SF_SEED is not stored with AWS. Log in to the AWS Instance instead and start the SSC manually:
-
-Starting:
-```shell
-cd /home/ubuntu/segfault
-SF_SEED=RandomlyCreatedMasterSeed1234567 sfbin/sf up
-```
 
 
 
