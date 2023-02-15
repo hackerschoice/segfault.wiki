@@ -7,6 +7,7 @@ A friendly reminder that the log in screen reads:
 
 Date | IP | Location | Command
 :----: | --- | ------- | -------
+2023-02-15 | 188.24.159.97 | Tarlungeni<BR>Romania | masscan (skill level: 3)<BR>User denied request twice to contact Sysop before continuing masscan.<BR>`./masscan --range 207.0.0.0-207.255.255.255 -p22222 --max-rate 80000 --exclude 255.255.255.255 --exclude 10.0.0.0/8 --exclude 192.168.0.0/16 --exclude 127.0.0.0/8`
 2023-02-14 | 170.238.44.179 | Jaboatao dos Guararapes<BR>Brazil | DoS (skill level: 0)<BR>`hping3 -c 10000 -d 120 -S -w 64 -p 27043 --flood --rand-source <target>`
 
 Contact a SysOps if you feel we judge you wrongly and this was just one accidental misstep into script kiddie land.
