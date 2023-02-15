@@ -67,7 +67,8 @@ No configuration contains any sensitive user information. Nevertheless it is adv
 We do not store any key material on the server. Thus any reboot of the host requires the admin to mount the encrypted drives and supply the SF_SEED.
 
 ```shell
-cryptsetup luksOpen /dev/sda sdaluks
+cryptsetup luksOpen /dev/sda sdaluks && partprobe
+
 ```
 ```
 mount -o nofail,noatime /dev/mapper/sdaluks1 /sf/config
