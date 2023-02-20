@@ -69,6 +69,22 @@ Firewall an IP
 iptables -I FORWARD -p tcp --dport 22 -s 46.106.190.5 -j DROP
 ```
 
+Delete all rules
+```
+iptables -P INPUT ACCEPT
+iptables -P FORWARD ACCEPT
+iptables -P OUTPUT ACCEPT
+iptables -F 
+iptables -X 
+iptables -Z 
+iptables -t nat -F
+iptables -t nat -X
+iptables -t mangle -F
+iptables -t mangle -X
+iptables -t raw -F
+iptables -t raw -X
+```
+
 ```
 tcpdump -n -i ens5 'tcp[tcpflags] & tcp-syn != 0 and tcp[tcpflags] & tcp-ack == 0' and port 22
 ```
