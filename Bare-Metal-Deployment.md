@@ -2,20 +2,27 @@ These instructions are for administrators who like to provision a Segfault.net S
 
 This is how we deploy a SSC to a bare metal server.
 
-The setup assumes:  
+## Option A - SSD & NVME  
 * 1x 256 GB `/dev/sda` (unused). Used for /sf/config and /sec  
 * 1x 2 TB `/dev/nvme0n1` (boot & root filesystem). Remaining used for swap.  
-* 1x 2 TB `/dev/vnme1n1` (unused). Used for segfault  
+* 1x 2 TB `/dev/nvme1n1` (unused). Used for segfault  
 
-Boot into Rescue Mode
+## Option B - SSD (raid1)
+* 2x 894.25 GB SSD
+
+## Setup A & B
+
+Helper functions
 ```shell
-e2fsck -f /dev/nvme0n1p5
-resize2fs /dev/nvme0n1p5 32G # (8388608 * 4k long => 67108864 * 512 blocks)
-fdisk /dev/nvme0n1
-# - d: delete partition 5
-# - n: New partition. Same start and length +67108864. Do not remove signature (when asked)
-# - w: save & exit
-reboot
+addswap()
+{
+    local dev
+    dev=$1
+
+    mkswap "$dev"
+    eval FS_$(blkid "${dev}" | cut -f2-2 -d' ')
+    echo -e "UUID=${FS_UUID} none swap    sw              0       0" >>/etc/fstab
+}
 ```
 
 Basic OpSec
@@ -59,6 +66,19 @@ apt update
 apt install tmux cpu-checker libvirt-daemon-system net-tools dnsmasq-base genisoimage virtinst libosinfo-bin cryptsetup qemu-kvm qemu-utils xfsprogs htop vim
 ```
 
+## Option A
+
+Boot into Rescue Mode
+```shell
+e2fsck -f /dev/nvme0n1p5
+resize2fs /dev/nvme0n1p5 32G # (8388608 * 4k long => 67108864 * 512 blocks)
+fdisk /dev/nvme0n1
+# - d: delete partition 5
+# - n: New partition. Same start and length +67108864. Do not remove signature (when asked)
+# - w: save & exit
+reboot
+```
+
 Create swap
 ```shell
 fdisk /dev/nvme0n1
@@ -66,11 +86,7 @@ fdisk /dev/nvme0n1
 # - +512G
 # - t -> 6 -> swap: Set type swap on new partition
 # - w: write & exit
-dev=/dev/nvme0n1p6
-mkswap "${dev}"
-# Add UUID to /etc/fstab
-eval FS_$(blkid "${dev}" | cut -f2-2 -d' ')
-echo -e "UUID=${FS_UUID} none swap    sw              0       0" >>/etc/fstab
+addswap /dev/nvme0n1p6
 ```
 
 Create Filesystem for Segfault:
@@ -84,7 +100,8 @@ mount /sf
 
 Create /sf/config (encrypted)
 ```shell
-cryptsetup luksFormat /dev/sda # Pick a password (head -c 1024 /dev/urandom | tr -dc '[:alpha:]' | head -c 32)
+echo LUKSPASSWORD=$(head -c 1024 /dev/urandom | tr -dc '[:alpha:]' | head -c 22)
+cryptsetup luksFormat /dev/sda
 cryptsetup luksOpen /dev/sda sdaluks
 fdisk /dev/mapper/sdaluks
 # - n: New partition, +1G
@@ -99,6 +116,67 @@ mount -o nofail,noatime /dev/mapper/sdaluks1 /sf/config
 mount -o nofail,noatime /dev/mapper/sdaluks2 /sec
 ```
 
+## Option B
+
+Assuming:
+```
+fdisk -l
+/dev/sda1            2048    1050623    1048576  512M fd Linux raid autodetect
+/dev/sda2         1050624   25626623   24576000 11.7G fd Linux raid autodetect
+/dev/sdb1            2048    1050623    1048576  512M fd Linux raid autodetect
+/dev/sdb2         1050624   25626623   24576000 11.7G fd Linux raid autodetect
+```
+
+```shell
+fdisk /dev/sda
+# n -> +1G   - new partition (for /sf/config)
+# t -> fd    - type to 'Linux raid autodetect'
+# n -> +128G - new partition (for swap1)
+# t -> swap  - type to 'Linux Swap' 
+# n          - all the remaining space
+# t -> fd    - type to 'Linux raid autodetect'
+# w - save & exit
+```
+
+*repeat for `fdisk /dev/sdb`*.
+
+```shell
+fdisk -l /dev/sda
+/dev/sda1            2048    1050623    1048576  512M fd Linux raid autodetect
+/dev/sda2         1050624   25626623   24576000 11.7G fd Linux raid autodetect
+/dev/sda3        25626624  294062079  268435456  128G 82 Linux swap / Solaris
+/dev/sda4       294062080 1875385007 1581322928  754G fd Linux raid autodetect
+```
+
+```shell
+addswap /dev/sda3
+addswap /dev/sdb3
+swapon -a
+```
+
+```shell
+mdadm --create /dev/md2 --level=mirror --raid-devices=2 /dev/sda4 /dev/sdb4
+```
+
+
+
+```shell
+echo LUKSPASSWORD=$(head -c 1024 /dev/urandom | tr -dc '[:alpha:]' | head -c 22)
+DN=md2
+cryptsetup luksFormat /dev/${DN}
+cryptsetup luksOpen /dev/${DN} ${DN}luks
+fdisk /dev/mapper/${DN}luks
+# - n: New partition, +1G
+# - n: New partition, all the remaining size
+# - w: write & exit
+partprobe
+mkfs -t xfs /dev/mapper/${DN}luks1
+mkfs -t xfs /dev/mapper/${DN}luks2
+mkdir /sf
+mount -o nofail,noatime /dev/mapper/${DN}luks2 /sf
+mkdir /sf/config
+mount -o nofail,noatime /dev/mapper/${DN}luks1 /sf/config
+```
 
 Continue reading [Installing the SSC](https://github.com/hackerschoice/segfault/wiki/Install-Segfault-Sever-Centre).
 
