@@ -23,6 +23,17 @@ addswap()
     eval FS_$(blkid "${dev}" | cut -f2-2 -d' ')
     echo -e "UUID=${FS_UUID} none swap    sw              0       0" >>/etc/fstab
 }
+addsf()
+{
+    local dev
+    dev=$1
+    [[ ! -d /sf ]] && mkdir /sf
+    mkfs -t xfs -f "$dev"
+    eval FS_$(blkid "${dev}" | cut -f2-2 -d' ')
+    echo -e "UUID=${FS_UUID}     /sf    xfs    defaults,nofail,noatime,usrquota,prjquota 1 2" >>/etc/fstab
+    mount /sf
+    [[ ! -d /sf/config ]] && mkdir /sf/config
+}
 ```
 
 Basic OpSec
@@ -91,10 +102,7 @@ addswap /dev/nvme0n1p6
 
 Create Filesystem for Segfault:
 ```shell
-dev=/dev/nvme1n1
-mkfs -t xfs -f  "${dev}"
-eval FS_$(blkid "${dev}" | cut -f2-2 -d' ')
-echo -e "UUID=${FS_UUID}     /sf    xfs    defaults,nofail,noatime,usrquota,prjquota 1 2" >>/etc/fstab
+addsf /dev/nvme1n1
 mount /sf
 ```
 
@@ -110,7 +118,6 @@ fdisk /dev/mapper/sdaluks
 partprobe
 mkfs -t xfs /dev/mapper/sdaluks1
 mkfs -t xfs /dev/mapper/sdaluks2
-mkdir -p /sf/config
 mkdir /sec
 mount -o nofail,noatime /dev/mapper/sdaluks1 /sf/config
 mount -o nofail,noatime /dev/mapper/sdaluks2 /sec
@@ -161,6 +168,7 @@ update-initramfs -u
 fdisk /dev/md2
 # - n: New partition, +8G (for /sf/config)
 # - n: New partitoin, all the remaining size (for /sf)
+addsf /dev/md2p2
 ```
 
 
@@ -172,10 +180,6 @@ cryptsetup luksOpen /dev/md2p1 sfluks
 
 ```shell
 mkfs -t xfs /dev/mapper/sfluks
-mkfs -t xfs /dev/md2p2
-mkdir /sf
-mount -o nofail,noatime /dev/md2p2 /sf
-mkdir /sf/config
 mount -o nofail,noatime /dev/mapper/sfluks /sf/config
 ```
 
