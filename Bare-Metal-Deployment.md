@@ -156,27 +156,27 @@ swapon -a
 
 ```shell
 mdadm --create /dev/md2 --level=mirror --raid-devices=2 /dev/sda4 /dev/sdb4
-mdadm --detail --scan  --verbose /dev/md2 | tee -a /etc/mdadm/mdadm.conf
+mdadm --detail --scan  --verbose /dev/md2 | head -n1 | tee -a /etc/mdadm/mdadm.conf
+update-initramfs -u
+fdisk /dev/md2
+# - n: New partition, +8G (for /sf/config)
+# - n: New partitoin, all the remaining size (for /sf)
 ```
-
 
 
 ```shell
 echo LUKSPASSWORD=$(head -c 1024 /dev/urandom | tr -dc '[:alpha:]' | head -c 22)
-DN=md2
-cryptsetup luksFormat /dev/${DN}
-cryptsetup luksOpen /dev/${DN} ${DN}luks
-fdisk /dev/mapper/${DN}luks
-# - n: New partition, +1G
-# - n: New partition, all the remaining size
-# - w: write & exit
-partprobe
-mkfs -t xfs /dev/mapper/${DN}luks1
-mkfs -t xfs /dev/mapper/${DN}luks2
+cryptsetup luksFormat /dev/md2p1
+cryptsetup luksOpen /dev/md2p1 sfluks
+```
+
+```shell
+mkfs -t xfs /dev/mapper/sfluks
+mkfs -t xfs /dev/md2p2
 mkdir /sf
-mount -o nofail,noatime /dev/mapper/${DN}luks2 /sf
+mount -o nofail,noatime /dev/md2p2 /sf
 mkdir /sf/config
-mount -o nofail,noatime /dev/mapper/${DN}luks1 /sf/config
+mount -o nofail,noatime /dev/mapper/sfluks /sf/config
 ```
 
 Continue reading [Installing the SSC](https://github.com/hackerschoice/segfault/wiki/Install-Segfault-Sever-Centre).
