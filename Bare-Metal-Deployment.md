@@ -156,6 +156,7 @@ swapon -a
 
 ```shell
 mdadm --create /dev/md2 --level=mirror --raid-devices=2 /dev/sda4 /dev/sdb4
+mdadm --detail --scan  --verbose /dev/md2 | tee -a /etc/mdadm/mdadm.conf
 ```
 
 
