@@ -74,7 +74,8 @@ systemctl disable rpcbind
 Install useful crap
 ```shell
 apt update
-apt install tmux cpu-checker libvirt-daemon-system net-tools dnsmasq-base genisoimage virtinst libosinfo-bin cryptsetup qemu-kvm qemu-utils xfsprogs htop vim
+apt install curl tmux cpu-checker libvirt-daemon-system net-tools dnsmasq-base genisoimage virtinst libosinfo-bin cryptsetup qemu-kvm qemu-utils xfsprogs htop vim
+echo 'set ttymouse=' >>/etc/vim/vimrc # Vim is unusable with mouse support.
 ```
 
 ## Option A
