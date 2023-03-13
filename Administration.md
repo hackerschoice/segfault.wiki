@@ -30,6 +30,16 @@ iptstate -ftLR 10
 ```
 
 ---
+It is possible to enable logging. We must at all cost protect the user's privacy. Logging is forced to memory only and we do not log anything from the user's root server. Logging is disabled by default but can be enabled like so:
+
+```
+cd /dev/shm/sf-u1000/run/
+mkdir logs
+touch logs/segfault.log ; chown 1000:1000 logs/segfault.log
+```
+(the logs are to errors happening inside the sf-host container).
+
+---
 Update & restart just 1 container
 ```
 docker-compose build tor
