@@ -12,6 +12,8 @@ systemctl stop pvedaemon
 systemctl disable pvedaemon
 systemctl stop pveproxy
 systemctl disable pveproxy
+systemctl stop packagekitd
+systemctl disable packagekitd
 systemctl stop spiceproxy
 systemctl disable spiceproxy
 systemctl stop dovecot
