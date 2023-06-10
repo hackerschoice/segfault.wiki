@@ -1,6 +1,4 @@
-Start here:
-
-1. [AWS-Deployment](AWS-Deployment)
+Start with [AWS-Deployment](AWS-Deployment) or [Bare-Metal-Deployment](Bare-Metal-Deployment).
 
 Basic OpSec
 ```shell
