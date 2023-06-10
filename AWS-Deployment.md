@@ -33,17 +33,7 @@ aws_fs_add /dev/nvme1n1 /sf
 aws_fs_add /dev/nvme2n1 /sf/config
 ```
 
-```shell
-# Uninstall AWS crap
-# I hate snapd with a passion.
-# Many times AWS failed to start an instance because snapd consumed 1GB+ memory -> kernel panic.
-systemctl stop snapd
-systemctl stop snapd.socket
-systemctl disable snapd
-apt remove --purge --assume-yes snapd gnome-software-plugin-snap
-rm -rf ~/snap/
-rm -rf /var/cache/snapd/ 
-```
+Continue reading [Preparing the SSC](https://github.com/hackerschoice/segfault/wiki/Preparing-the-SSC).
 
 Continue reading [Installing the SSC](https://github.com/hackerschoice/segfault/wiki/Install-Segfault-Sever-Centre).
 
