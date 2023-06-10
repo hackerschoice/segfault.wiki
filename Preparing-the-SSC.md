@@ -1,4 +1,4 @@
-Start with [AWS-Deployment](AWS-Deployment) or [Bare-Metal-Deployment](Bare-Metal-Deployment).
+You should only be here if you have already prepped your server for deployment. Read the [AWS Deployment](https://github.com/hackerschoice/segfault/wiki/AWS-Deployment) or [Generic Deployment](https://github.com/hackerschoice/segfault/wiki/Bare-Metal-Deployment)
 
 Basic OpSec
 ```shell
