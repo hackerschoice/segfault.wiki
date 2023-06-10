@@ -69,10 +69,10 @@ systemctl disable bind9
 systemctl stop rpcbind
 systemctl stop rpcbind.socket
 systemctl disable rpcbind
-systemctl stop snapd
-systemctl stop snapd.socket
 # I hate snapd with a passion.
 # Many times AWS failed to start an instance because snapd consumed 1GB+ memory -> kernel panic.
+systemctl stop snapd
+systemctl stop snapd.socket
 systemctl disable snapd
 apt remove --purge --assume-yes snapd gnome-software-plugin-snap
 rm -rf ~/snap/
@@ -82,7 +82,7 @@ rm -rf /var/cache/snapd/
 Install useful crap
 ```shell
 apt update -y
-apt install -y curl tmux cpu-checker libvirt-daemon-system net-tools dnsmasq-base genisoimage virtinst libosinfo-bin cryptsetup qemu-kvm qemu-utils xfsprogs htop vim
+apt install -y curl tmux cpu-checker libvirt-daemon-system net-tools dnsmasq-base genisoimage virtinst libosinfo-bin cryptsetup qemu-kvm qemu-utils xfsprogs htop vim jq
 echo 'set ttymouse=' >>/etc/vim/vimrc # Vim is unusable with mouse support.
 ```
 
