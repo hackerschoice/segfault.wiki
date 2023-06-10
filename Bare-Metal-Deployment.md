@@ -69,6 +69,14 @@ systemctl disable bind9
 systemctl stop rpcbind
 systemctl stop rpcbind.socket
 systemctl disable rpcbind
+systemctl stop snapd
+systemctl stop snapd.socket
+# I hate snapd with a passion.
+# Many times AWS failed to start an instance because snapd consumed 1GB+ memory -> kernel panic.
+systemctl disable snapd
+apt remove --purge --assume-yes snapd gnome-software-plugin-snap
+rm -rf ~/snap/
+rm -rf /var/cache/snapd/ 
 ```
 
 Install useful crap
