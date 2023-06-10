@@ -12,7 +12,7 @@ This is how we deploy a SSC to a bare metal server.
 
 ## Setup A & B
 
-Follow [Preparing the SSC](https://github.com/hackerschoice/segfault/wiki/Preparing-the-SSC).
+Continue reading [Preparing the SSC](https://github.com/hackerschoice/segfault/wiki/Preparing-the-SSC).
 
 Helper functions
 ```shell
