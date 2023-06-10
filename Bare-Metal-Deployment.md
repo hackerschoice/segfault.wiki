@@ -38,7 +38,7 @@ addsf()
 
 Basic OpSec
 ```shell
-ln -s /dev/null .bash_history
+ln -s /dev/null /root/.bash_history
 passwd # reset password
 ```
 
@@ -73,8 +73,8 @@ systemctl disable rpcbind
 
 Install useful crap
 ```shell
-apt update
-apt install curl tmux cpu-checker libvirt-daemon-system net-tools dnsmasq-base genisoimage virtinst libosinfo-bin cryptsetup qemu-kvm qemu-utils xfsprogs htop vim
+apt update -y
+apt install -y curl tmux cpu-checker libvirt-daemon-system net-tools dnsmasq-base genisoimage virtinst libosinfo-bin cryptsetup qemu-kvm qemu-utils xfsprogs htop vim
 echo 'set ttymouse=' >>/etc/vim/vimrc # Vim is unusable with mouse support.
 ```
 
