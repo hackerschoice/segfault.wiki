@@ -14,30 +14,6 @@ This is how we deploy a SSC to a bare metal server.
 
 Continue reading [Preparing the SSC](https://github.com/hackerschoice/segfault/wiki/Preparing-the-SSC).
 
-Helper functions
-```shell
-addswap()
-{
-    local dev
-    dev=$1
-
-    mkswap "$dev"
-    eval FS_$(blkid "${dev}" | cut -f2-2 -d' ')
-    echo -e "UUID=${FS_UUID} none swap    sw,pri=1              0       0" >>/etc/fstab
-}
-addsf()
-{
-    local dev
-    dev=$1
-    [[ ! -d /sf ]] && mkdir /sf
-    mkfs -t xfs -f "$dev"
-    eval FS_$(blkid "${dev}" | cut -f2-2 -d' ')
-    echo -e "UUID=${FS_UUID}     /sf    xfs    defaults,nofail,noatime,usrquota,prjquota 1 2" >>/etc/fstab
-    mount /sf
-    [[ ! -d /sf/config ]] && mkdir /sf/config
-}
-```
-
 ## Option A
 
 Boot into Rescue Mode
