@@ -23,7 +23,7 @@ addswap()
 
     mkswap "$dev"
     eval FS_$(blkid "${dev}" | cut -f2-2 -d' ')
-    echo -e "UUID=${FS_UUID} none swap    sw              0       0" >>/etc/fstab
+    echo -e "UUID=${FS_UUID} none swap    sw,pri=1              0       0" >>/etc/fstab
 }
 addsf()
 {
