@@ -30,13 +30,13 @@ swapon -s
 ```
 
 ```
-mdadm --create /dev/md/5 --level=5 --raid-devices=3 /dev/nvme0n1p5 /dev/nvme1n1p5 /dev/nvme2n1p5
-mdadm --detail --scan  --verbose /dev/md/5 | head -n1 | tee -a /etc/mdadm/mdadm.conf
+mdadm --create /dev/md5 --level=5 --raid-devices=3 /dev/nvme0n1p5 /dev/nvme1n1p5 /dev/nvme2n1p5
+mdadm --detail --scan  --verbose /dev/md5 | head -n1 | tee -a /etc/mdadm/mdadm.conf
 
-mdadm --create /dev/md/6 --level=5 --raid-devices=3 /dev/nvme0n1p6 /dev/nvme1n1p6 /dev/nvme2n1p6
-mdadm --detail --scan  --verbose /dev/md/6 | head -n1 | tee -a /etc/mdadm/mdadm.conf
+mdadm --create /dev/md6 --level=5 --raid-devices=3 /dev/nvme0n1p6 /dev/nvme1n1p6 /dev/nvme2n1p6
+mdadm --detail --scan  --verbose /dev/md6 | head -n1 | tee -a /etc/mdadm/mdadm.conf
 
-# update-initramfs -u
+update-initramfs -u
 # Wait until the rebuild has finished.
 cat /proc/mdstat
 ```
@@ -45,19 +45,19 @@ cat /proc/mdstat
 addsf /dev/md6
 
 echo LUKSPASSWORD=$(head -c 1024 /dev/urandom | tr -dc '[:alpha:]' | head -c 22)
-cryptsetup luksFormat /dev/md/5
-cryptsetup luksOpen /dev/md/5 sfluks
+cryptsetup luksFormat /dev/md5
+cryptsetup luksOpen /dev/md5 sfluks
 mkfs -t xfs /dev/mapper/sfluks
+mkdir /sec
 mount -o nofail,noatime /dev/mapper/sfluks /sec
 
-mkdir /sec/config
-rmdir /sf/config
+mv /sf/config /sec
 ln -sf /sec/config /sf/config
 ```
 
 After each reboot you need to:
 ```
-cryptsetup luksOpen /dev/md/5 sfluks
+cryptsetup luksOpen /dev/md5 sfluks
 mount -o nofail,noatime /dev/mapper/sfluks /sec
 ```
 
