@@ -42,7 +42,9 @@ systemctl stop snapd.socket
 systemctl disable snapd
 apt remove --purge --assume-yes snapd gnome-software-plugin-snap
 rm -rf ~/snap/
-rm -rf /var/cache/snapd/ 
+rm -rf /var/cache/snapd/
+### Stop leaking secrets to swap:
+systemctl mask sleep.target suspend.target hibernate.target hybrid-sleep.target
 ```
 
 Install useful stuff
