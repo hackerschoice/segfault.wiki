@@ -52,7 +52,7 @@ apt install -y curl tmux cpu-checker libvirt-daemon-system net-tools dnsmasq-bas
 echo 'set ttymouse=' >>/etc/vim/vimrc # Vim is unusable with mouse support.
 ```
 
-```
+```shell
 addswap()
 {
     local dev
