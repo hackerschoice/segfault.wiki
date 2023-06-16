@@ -48,7 +48,7 @@ rm -rf /var/cache/snapd/
 Install useful stuff
 ```shell
 apt update -y
-apt install -y curl tmux cpu-checker libvirt-daemon-system net-tools dnsmasq-base genisoimage virtinst libosinfo-bin cryptsetup qemu-kvm qemu-utils xfsprogs htop vim jq
+apt install -y curl tmux cpu-checker libvirt-daemon-system net-tools dnsmasq-base genisoimage virtinst libosinfo-bin cryptsetup qemu-kvm qemu-utils xfsprogs htop vim jq fd-find ripgrep iftop
 echo 'set ttymouse=' >>/etc/vim/vimrc # Vim is unusable with mouse support.
 ```
 
