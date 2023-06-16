@@ -51,3 +51,26 @@ apt update -y
 apt install -y curl tmux cpu-checker libvirt-daemon-system net-tools dnsmasq-base genisoimage virtinst libosinfo-bin cryptsetup qemu-kvm qemu-utils xfsprogs htop vim jq
 echo 'set ttymouse=' >>/etc/vim/vimrc # Vim is unusable with mouse support.
 ```
+
+```
+addswap()
+{
+    local dev
+    dev=$1
+
+    mkswap "$dev"
+    eval FS_$(blkid "${dev}" | cut -f2-2 -d' ')
+    echo -e "UUID=${FS_UUID} none swap    sw,pri=1              0       0" >>/etc/fstab
+}
+addsf()
+{
+    local dev
+    dev=$1
+    [[ ! -d /sf ]] && mkdir /sf
+    mkfs -t xfs -f "$dev"
+    eval FS_$(blkid "${dev}" | cut -f2-2 -d' ')
+    echo -e "UUID=${FS_UUID}     /sf    xfs    defaults,nofail,noatime,usrquota,prjquota 1 2" >>/etc/fstab
+    mount /sf
+    [[ ! -d /sf/config ]] && mkdir /sf/config
+}
+```
