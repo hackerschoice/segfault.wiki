@@ -49,6 +49,7 @@ rm -rf ~/snap/
 rm -rf /var/cache/snapd/
 ### Stop leaking secrets to swap:
 systemctl mask sleep.target suspend.target hibernate.target hybrid-sleep.target
+sed 's/\(.*\)_motd\(.*\)/#\1_motd\2/g' -i /etc/pam.d/sshd
 ```
 
 Install useful stuff
