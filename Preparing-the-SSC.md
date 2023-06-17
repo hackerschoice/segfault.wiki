@@ -49,6 +49,7 @@ rm -rf ~/snap/
 rm -rf /var/cache/snapd/
 ### Stop leaking secrets to swap:
 systemctl mask sleep.target suspend.target hibernate.target hybrid-sleep.target
+# Stop these colorless and boring MOTD
 sed 's/\(.*\)_motd\(.*\)/#\1_motd\2/g' -i /etc/pam.d/sshd
 ```
 
