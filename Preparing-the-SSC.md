@@ -8,6 +8,10 @@ passwd # reset password
 
 Remove default crap
 ```shell
+systemctl stop  motd-news
+systemctl disable motd-news
+systemctl stop  motd-news.timer
+systemctl disable  motd-news.timer
 systemctl stop pvedaemon
 systemctl disable pvedaemon
 systemctl stop pveproxy
