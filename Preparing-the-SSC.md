@@ -62,6 +62,7 @@ sed 's/\(.*\)_motd\(.*\)/#\1_motd\2/g' -i /etc/pam.d/sshd
 ```
 
 ```shell
+# cut & paste this into your shell
 addswap()
 {
     local dev
