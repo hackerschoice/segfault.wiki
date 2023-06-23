@@ -45,7 +45,8 @@ Update & restart just 1 container
 SF_REDIS_AUTH=$(echo -n "Redis AUTH ${SF_SEED:?}" | sha512sum | base64 -w0)
 SF_REDIS_AUTH="${SF_REDIS_AUTH//[^[:alnum:]]}"
 SF_REDIS_AUTH="${SF_REDIS_AUTH:0:32}"
-export SF_REDIS_AUTH
+export SF_REDIS_AUTH]
+### rebuild
 SF_SEED=$SF_SEED docker-compose build tor
 SF_SEED=$SF_SEED docker-compose up -d --no-deps tor
 ```
