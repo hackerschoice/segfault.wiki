@@ -54,6 +54,12 @@ docker stop sf-cryptostorm
 SF_SEED=$SF_SEED docker-compose up -d --no-deps cryptostorm
 ```
 
+Switch to next VPN provider:
+```sh
+docker exec sf-cryptostorm bash -c '{ ip link del wg0; killall sleep; }'
+docker exec sf-cryptostorm dig @1.1.1.1 www.google.com
+```
+
 ---
 Check CGROUP stats:
 ```
