@@ -54,11 +54,16 @@ systemctl mask sleep.target suspend.target hibernate.target hybrid-sleep.target
 Install useful stuff
 ```shell
 apt update -y
-apt install -y curl tmux cpu-checker libvirt-daemon-system net-tools dnsmasq-base genisoimage virtinst libosinfo-bin cryptsetup qemu-kvm qemu-utils xfsprogs htop vim jq fd-find ripgrep iftop
+apt install -y curl tmux cpu-checker libvirt-daemon-system net-tools \
+                    dnsmasq-base genisoimage virtinst libosinfo-bin \
+                    cryptsetup qemu-kvm qemu-utils xfsprogs htop vim \
+                    jq fd-find ripgrep iftop systemd-timesyncd
 echo 'set ttymouse=' >>/etc/vim/vimrc # Vim is unusable with mouse support.
 ln -s fdfind /usr/bin/fd
 # Stop these colorless and boring MOTD
 sed 's/\(.*\)_motd\(.*\)/#\1_motd\2/g' -i /etc/pam.d/sshd
+# Enable NTP
+timedatectl set-ntp true
 ```
 
 ```shell
