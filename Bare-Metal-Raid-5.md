@@ -1,10 +1,25 @@
 
-Hetzner
+Hetzner - boot from raid-5 over 3x1.92TB NVME.
 
 Boot into rescue system and type `installimage`. Select Ubuntu.
  * change `HOSTNAME`
  * remove line `PART swap ...` (See [swap-on-raid is bad](https://unthought.net/Software-RAID.HOWTO/Software-RAID.HOWTO-2.html#ss2.3))
  * change line `PART /` to `PART / ext4 8G`
+
+Thereafter the partitions look like this (make sure there is no swap:
+```
+/dev/md0              1012428    262020     698084  28% /boot
+/dev/nvme2n1p1         261868         0     261868   0% /boot/efi
+/dev/md1              8144384   4702052    3007032  61% /
+```
+
+```
+md0 : active raid1 nvme0n1p2[0] nvme2n1p2[1] nvme1n1p2[2]
+      1046528 blocks super 1.2 [3/3] [UUU]
+
+md1 : active raid5 nvme0n1p3[0] nvme2n1p3[1] nvme1n1p3[3]
+      8378368 blocks super 1.2 level 5, 512k chunk, algorithm 2 [3/3] [UUU]
+```
 
 REBOOT.
 
