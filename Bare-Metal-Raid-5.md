@@ -7,6 +7,18 @@ Boot into rescue system and type `installimage`. Select Ubuntu.
  * change line `PART /` to `PART / ext4 8G`
 
 Thereafter the partitions look like this (make sure there is no swap:
+
+```
+/dev/nvme0n1p1      4096     528383     524288  256M EFI System
+/dev/nvme0n1p2    528384    2625535    2097152    1G Linux RAID
+
+/dev/nvme1n1p1      4096     528383     524288  256M EFI System
+/dev/nvme1n1p2    528384    2625535    2097152    1G Linux RAID
+
+/dev/nvme2n1p1      4096     528383     524288  256M EFI System
+/dev/nvme2n1p2    528384    2625535    2097152    1G Linux RAID
+```
+
 ```
 /dev/md0              1012428    262020     698084  28% /boot
 /dev/nvme2n1p1         261868         0     261868   0% /boot/efi
@@ -20,6 +32,8 @@ md0 : active raid1 nvme0n1p2[0] nvme2n1p2[1] nvme1n1p2[2]
 md1 : active raid5 nvme0n1p3[0] nvme2n1p3[1] nvme1n1p3[3]
       8378368 blocks super 1.2 level 5, 512k chunk, algorithm 2 [3/3] [UUU]
 ```
+
+
 
 REBOOT.
 
