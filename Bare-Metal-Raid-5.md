@@ -11,12 +11,15 @@ Thereafter the partitions look like this (make sure there is no swap:
 ```
 /dev/nvme0n1p1      4096     528383     524288  256M EFI System
 /dev/nvme0n1p2    528384    2625535    2097152    1G Linux RAID
+/dev/nvme0n1p3   2625536   11014143    8388608    4G Linux RAID
 
 /dev/nvme1n1p1      4096     528383     524288  256M EFI System
 /dev/nvme1n1p2    528384    2625535    2097152    1G Linux RAID
+/dev/nvme1n1p3   2625536   11014143    8388608    4G Linux RAID
 
 /dev/nvme2n1p1      4096     528383     524288  256M EFI System
 /dev/nvme2n1p2    528384    2625535    2097152    1G Linux RAID
+/dev/nvme2n1p3   2625536   11014143    8388608    4G Linux RAID
 ```
 
 ```
