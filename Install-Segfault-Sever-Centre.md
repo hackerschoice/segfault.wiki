@@ -1,4 +1,4 @@
-You should only be here if you have already prepped your server for deployment. Read the [AWS Deployment](AWS-Deployment) or [Generic Deployment](https://github.com/hackerschoice/segfault/wiki/Bare-Metal-Deployment)
+You should only be here if you have already prepped your server for deployment. Read the [AWS Deployment](AWS-Deployment), [Generic Deployment](Bare-Metal-Deployment) or [RAID-5 Deployment](Bare-Metal-Raid-5)
 
 Note: We use Route53 so that the user always connects to the nearest SSC. E.g. segfault.net resolves to us.segfault.net or de.segfault.net depending on your physical location. You likely wont need this.
 
