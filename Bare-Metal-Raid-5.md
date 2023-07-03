@@ -23,9 +23,9 @@ Thereafter the partitions look like this (make sure there is no swap:
 ```
 
 ```
-/dev/md0              1012428    262020     698084  28% /boot
-/dev/nvme2n1p1         261868         0     261868   0% /boot/efi
-/dev/md1              8144384   4702052    3007032  61% /
+/dev/nvme2n1p1         261868         0     261868   0% /boot/efi     # p1, could be any of nvme[012]
+/dev/md0              1012428    262020     698084  28% /boot         # p2
+/dev/md1              8144384   4702052    3007032  61% /             # p3
 ```
 
 ```
