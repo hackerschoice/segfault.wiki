@@ -51,3 +51,6 @@ SECRET12 # 8 simbol
  * vnc connect to install, load - os 
  * do not reboot the main system, first change the network settings to the ones you need and the names of the stem interfaces (perhaps they will be called differently than in the main system, you can check if you start the live sd with the desired system before installation.) on a newly installed system. you can do everything in the same place in vnc in a virtual machine, or by mounting a partition.
  * if nothing happened before installation, just reboot the system and the previous item in the boot menu will be loaded. if, as a result, nothing works, set the preset from the server parenel and try again.
+
+
+By loki.
