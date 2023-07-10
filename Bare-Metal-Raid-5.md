@@ -83,7 +83,7 @@ mkfs -t xfs /dev/mapper/sfluks
 mkdir /sec
 mount -o nofail,noatime /dev/mapper/sfluks /sec
 
-mv /sf/config /sec
+mv /sf/config /sec || mkdir /sf
 ln -sf /sec/config /sf/config
 ```
 
