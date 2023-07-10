@@ -57,7 +57,8 @@ apt update -y
 apt install -y curl tmux cpu-checker libvirt-daemon-system net-tools \
                     dnsmasq-base genisoimage virtinst libosinfo-bin \
                     cryptsetup qemu-kvm qemu-utils xfsprogs htop vim \
-                    jq fd-find ripgrep iftop systemd-timesyncd secure-delete
+                    jq fd-find ripgrep iftop systemd-timesyncd secure-delete \
+                    dnsutils less vim
 echo 'set ttymouse=' >>/etc/vim/vimrc # Vim is unusable with mouse support.
 ln -s fdfind /usr/bin/fd
 # Stop these colorless and boring MOTD
