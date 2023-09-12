@@ -23,6 +23,7 @@ xfs_growfs -d /sf
 Quick Traffic Rate check:
 ```
 iftop -BnN -f "not host ${SSH_CONNECTION%% *}" # then press 's' and 't'
+lgiftop
 ```
 
 ```
@@ -87,7 +88,6 @@ ps xawf -eo pid,user,cgroup,args
 ```
 
 ---
-
 Firewall an IP
 ```
 iptables -I FORWARD -p tcp --dport 22 -s 46.106.190.5 -j DROP
@@ -111,6 +111,17 @@ iptables -t raw -X
 
 ```
 tcpdump -n -i ens5 'tcp[tcpflags] & tcp-syn != 0 and tcp[tcpflags] & tcp-ack == 0' and port 22
+```
+---
+Free disk space
+
+```sh
+# Find largest packages
+dpkg-query --show --showformat='${Package;-50}\t${Installed-Size}\n' | sort -k 2 -n | grep -v deinstall | awk '{printf "%.3f MB \t %s\n", $2/(1024), $1}'
+```
+
+```sh
+apt-get purge -y <package>
 ```
 ---
 Common startup problems:
