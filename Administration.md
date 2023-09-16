@@ -11,6 +11,7 @@ systemctl stop docker
 docker rm -vf $(docker ps -aq)
 docker rmi -f $(docker images -aq)
 docker volume prune -f
+# docker system prune -a -f  # clears all
 systemctl start docker
 ```
 (to free enough space `docker rmi -f sf-guest` is normally sufficient)
