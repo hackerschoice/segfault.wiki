@@ -1,12 +1,12 @@
 Misc information for SSC Administrators.
 
 Load Admin Tools:
-```
+```sh
 source "${SF_BASEDIR:-/sf}/sfbin/funcs_admin.sh"
 ```
 
 Reset a messed up docker/overlay2:
-```
+```sh
 systemctl stop docker
 docker rm -vf $(docker ps -aq)
 docker rmi -f $(docker images -aq)
@@ -17,17 +17,17 @@ systemctl start docker
 (to free enough space `docker rmi -f sf-guest` is normally sufficient)
 
 Enlarge XFS (AWS):
-```
+```sh
 xfs_growfs -d /sf
 ```
 
 Quick Traffic Rate check:
-```
+```sh
 iftop -BnN -f "not host ${SSH_CONNECTION%% *}" # then press 's' and 't'
 lgiftop
 ```
 
-```
+```sh
 iptstate -ftLR 10
 ```
 
@@ -47,13 +47,13 @@ Update & restart just 1 container
 SF_REDIS_AUTH=$(echo -n "Redis AUTH ${SF_SEED:?}" | sha512sum | base64 -w0)
 SF_REDIS_AUTH="${SF_REDIS_AUTH//[^[:alnum:]]}"
 SF_REDIS_AUTH="${SF_REDIS_AUTH:0:32}"
-export SF_REDIS_AUTH]
+export SF_REDIS_AUTH
 ### rebuild
 SF_SEED=$SF_SEED docker-compose build tor
 SF_SEED=$SF_SEED docker-compose up -d --no-deps tor
 ### restart container
 docker stop sf-cryptostorm
-SF_SEED=$SF_SEED docker-compose up -d --no-deps cryptostorm
+SF_SEED=${SF_SEED:?} docker-compose up -d --no-deps cryptostorm
 ```
 
 Switch to next VPN provider:
