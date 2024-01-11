@@ -129,7 +129,9 @@ SFUI startup:
 
 
 ```sh
+# 443 -> nginx -> 7171 -> sfui(docker)
 docker start sfui
+# nginx logs are in /var/log/nginx
 ```
 
 
