@@ -125,5 +125,11 @@ dpkg-query --show --showformat='${Package;-50}\t${Installed-Size}\n' | sort -k 2
 apt-get purge -y <package>
 ```
 ---
-Common startup problems:
+SFUI startup:
+
+
+```sh
+docker start sfui
+```
+
 
