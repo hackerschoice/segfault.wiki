@@ -127,6 +127,20 @@ apt-get purge -y <package>
 ---
 SFUI startup:
 
+1. clone : git clone https://github.com/messede-degod/SF-UI
+1. setup  config.yaml:
+   1. cp config_example.yaml config.yaml
+   1. set the following fields:
+      * sf_endpoints (array of segfault instances: ex: 8lgm.segfault.net, adm.segfault.net)
+      * use_x_forwarded_for_header (set this to true, if sfui is behind a proxy like nginx)
+      * segfault_ssh_username, segfault_ssh_password (change if required)
+      * segfault_use_ssh_key (set to true if a ssh key is being used to connect to segfault)
+      * segfault_ssh_key_path (path to ssh key)
+            
+1. build and deploy:
+   1. sudo docker build -t sfui .
+   1. sudo docker compose up -d
+
 
 ```sh
 # 443 -> nginx -> 7171 -> sfui(docker)
