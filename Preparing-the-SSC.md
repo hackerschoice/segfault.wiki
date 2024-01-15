@@ -2,7 +2,7 @@ You should only be here if you have already prepped your server for deployment. 
 
 Basic OpSec
 ```shell
-ln -s /dev/null /root/.bash_history
+ln -sf /dev/null /root/.bash_history
 passwd # reset password
 ```
 
