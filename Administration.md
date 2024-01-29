@@ -127,6 +127,8 @@ apt-get purge -y <package>
 ---
 SFUI startup:
 
+Update: [https://github.com/messede-degod/SF-UI/blob/beta/docs/ADMINISTRATION.md](https://github.com/messede-degod/SF-UI/blob/beta/docs/ADMINISTRATION.md)
+
 1. clone : git clone https://github.com/messede-degod/SF-UI
 1. setup  config.yaml:
    1. cp config_example.yaml config.yaml
